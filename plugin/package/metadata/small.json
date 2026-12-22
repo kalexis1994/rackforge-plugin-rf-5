@@ -1,6 +1,18 @@
 {
   "schema_version": 2,
   "plugin_id": "org.rackforge.rf-5",
+  "actions": [
+    { "id": "a-saw", "label": "A Saw", "parameter": "oscillator-a-saw", "color": "cyan" },
+    { "id": "a-pulse", "label": "A Pulse", "parameter": "oscillator-a-pulse", "color": "cyan" },
+    { "id": "b-saw", "label": "B Saw", "parameter": "oscillator-b-saw", "color": "amber" },
+    { "id": "b-triangle", "label": "B Triangle", "parameter": "oscillator-b-triangle", "color": "amber" },
+    { "id": "b-pulse", "label": "B Pulse", "parameter": "oscillator-b-pulse", "color": "amber" },
+    { "id": "sync", "label": "Osc Sync", "parameter": "oscillator-sync", "color": "violet" },
+    { "id": "unison", "label": "Unison", "parameter": "unison", "color": "violet" },
+    { "id": "key-track", "label": "Key Track", "parameter": "filter-keyboard", "color": "green" },
+    { "id": "poly-filter", "label": "Poly > VCF", "parameter": "poly-mod-filter", "color": "green" },
+    { "id": "wheel-filter", "label": "Wheel > VCF", "parameter": "wheel-mod-filter", "color": "green" }
+  ],
   "home": {
     "layout": "dashboard",
     "components": [
