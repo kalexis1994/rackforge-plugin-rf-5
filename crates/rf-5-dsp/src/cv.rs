@@ -258,12 +258,14 @@ impl CvDistributor {
     /// a block to 580 us, all of it on the serial path.
     pub fn apply_common(&self, input: Settings) -> Settings {
         let mut output = input;
-        for index in 0..COMMON_AND_PATCH_SAMPLE_HOLD_COUNT {
+        for (index, cell) in self.cells[..COMMON_AND_PATCH_SAMPLE_HOLD_COUNT]
+            .iter()
+            .enumerate()
+        {
             let destination = ControlVoltageDestination::try_from(index as u8)
                 .expect("valid common CV destination");
             if let Some(parameter) = common_parameter(destination) {
-                let normalized =
-                    (self.cells[index].volts() / common_cv_span_volts(destination)).clamp(0.0, 1.0);
+                let normalized = (cell.volts() / common_cv_span_volts(destination)).clamp(0.0, 1.0);
                 let copied = output.set(parameter as u32, f64::from(normalized));
                 debug_assert!(copied);
             }
