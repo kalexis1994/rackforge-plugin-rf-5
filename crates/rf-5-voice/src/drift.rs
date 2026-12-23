@@ -116,13 +116,13 @@ impl VcoDriftBank {
     ) -> f32 {
         if !self.semitone_cache_valid || self.semitone_cache_character_bits != character.to_bits() {
             let snapshot = *self;
-            for channel in 0..VCO_COUNT {
+            for (channel, correction) in self.semitone_cache.iter_mut().enumerate() {
                 let oscillator = if channel % 2 == 0 {
                     Oscillator::A
                 } else {
                     Oscillator::B
                 };
-                self.semitone_cache[channel] =
+                *correction =
                     ppm_to_semitones(snapshot.correction_ppm(channel / 2, oscillator, character));
             }
             self.semitone_cache_character_bits = character.to_bits();

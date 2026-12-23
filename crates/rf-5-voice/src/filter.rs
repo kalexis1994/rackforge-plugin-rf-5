@@ -1706,11 +1706,11 @@ mod tests {
         let (predicted, _) = filter.predict_path(input, 1.0, profile);
 
         let mut four_cells = input;
-        for index in 0..STAGE_COUNT {
+        for (index, &point) in filter.operating_points.iter().enumerate() {
             if index > 0 {
                 four_cells *= interstage_passband_gain();
             }
-            four_cells = cell_output_at(four_cells, profile, filter.operating_points[index]);
+            four_cells = cell_output_at(four_cells, profile, point);
         }
         let five_cells = cell_output_at(
             four_cells * interstage_passband_gain(),
