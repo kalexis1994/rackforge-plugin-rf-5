@@ -14,11 +14,78 @@
     { "id": "wheel-filter", "label": "Wheel > VCF", "parameter": "wheel-mod-filter", "color": "green" }
   ],
   "home": {
-    "layout": "dashboard",
-    "components": [
-      { "type": "program" },
-      { "type": "indicator", "parameter": "filter-cutoff", "label": "Cut" },
-      { "type": "indicator", "parameter": "filter-resonance", "label": "Res" }
+    "layout": "instrument",
+    "sections": [
+      {"title": "Osc A", "diagram": "wave_bank", "controls": [
+        {"parameter": "oscillator-a-frequency", "label": "Frq"},
+        {"parameter": "oscillator-a-saw", "label": "Saw"},
+        {"parameter": "oscillator-a-pulse", "label": "Pul"},
+        {"parameter": "oscillator-a-pulse-width", "label": "PW"}
+      ]},
+      {"title": "Osc B", "diagram": "wave_bank", "controls": [
+        {"parameter": "oscillator-b-frequency", "label": "Frq"},
+        {"parameter": "oscillator-b-saw", "label": "Saw"},
+        {"parameter": "oscillator-b-pulse", "label": "Pul"},
+        {"parameter": "oscillator-b-pulse-width", "label": "PW"},
+        {"parameter": "oscillator-b-triangle", "label": "Tri"}
+      ]},
+      {"title": "B Tune", "diagram": "analog", "controls": [
+        {"parameter": "oscillator-b-detune", "label": "Fine"},
+        {"parameter": "oscillator-b-low-frequency", "label": "Lo"},
+        {"parameter": "oscillator-b-keyboard", "label": "Key"},
+        {"parameter": "oscillator-sync", "label": "Sync"}
+      ]},
+      {"title": "Mixer", "diagram": "analog", "controls": [
+        {"parameter": "oscillator-a-level", "label": "Osc A"},
+        {"parameter": "oscillator-b-level", "label": "Osc B"},
+        {"parameter": "noise-level", "label": "Noise"}
+      ]},
+      {"title": "Filter", "diagram": "low_pass", "rotary_controls": true, "controls": [
+        {"parameter": "filter-cutoff", "label": "Cut"},
+        {"parameter": "filter-resonance", "label": "Res"},
+        {"parameter": "filter-envelope-amount", "label": "Env"},
+        {"parameter": "filter-keyboard", "label": "Key"}
+      ]},
+      {"title": "Filter Env", "short_title": "VCF Env", "diagram": "adsr", "rotary_controls": true, "controls": [
+        {"parameter": "filter-attack", "label": "Atk"},
+        {"parameter": "filter-decay", "label": "Dec"},
+        {"parameter": "filter-sustain", "label": "Sus"},
+        {"parameter": "filter-release", "label": "Rel"}
+      ]},
+      {"title": "Amplifier", "short_title": "VCA Env", "diagram": "adsr", "rotary_controls": true, "controls": [
+        {"parameter": "amp-attack", "label": "Atk"},
+        {"parameter": "amp-decay", "label": "Dec"},
+        {"parameter": "amp-sustain", "label": "Sus"},
+        {"parameter": "amp-release", "label": "Rel"}
+      ]},
+      {"title": "Poly Mod", "short_title": "Poly", "diagram": "analog", "controls": [
+        {"parameter": "poly-mod-filter-envelope-amount", "label": "Env"},
+        {"parameter": "poly-mod-oscillator-b-amount", "label": "Osc B"},
+        {"parameter": "poly-mod-oscillator-a-frequency", "label": "Frq"},
+        {"parameter": "poly-mod-oscillator-a-pulse-width", "label": "PW"},
+        {"parameter": "poly-mod-filter", "label": "VCF"}
+      ]},
+      {"title": "LFO", "diagram": "wave_lfo", "controls": [
+        {"parameter": "lfo-frequency", "label": "Rate"},
+        {"parameter": "lfo-saw", "label": "Saw"},
+        {"parameter": "lfo-triangle", "label": "Tri"},
+        {"parameter": "lfo-square", "label": "Sqr"}
+      ]},
+      {"title": "Wheel Mod", "short_title": "Wheel", "diagram": "analog", "controls": [
+        {"parameter": "wheel-mod-source-mix", "label": "Mix"},
+        {"parameter": "wheel-mod-oscillator-a-frequency", "label": "Fr A"},
+        {"parameter": "wheel-mod-oscillator-b-frequency", "label": "Fr B"},
+        {"parameter": "wheel-mod-oscillator-a-pulse-width", "label": "PW A"},
+        {"parameter": "wheel-mod-oscillator-b-pulse-width", "label": "PW B"},
+        {"parameter": "wheel-mod-filter", "label": "VCF"}
+      ]},
+      {"title": "Voice", "diagram": "analog", "controls": [
+        {"parameter": "glide", "label": "Glide"},
+        {"parameter": "unison", "label": "Uni"},
+        {"parameter": "release-enable", "label": "Rel"},
+        {"parameter": "vintage-spread", "label": "Age"},
+        {"parameter": "master-volume", "label": "Vol"}
+      ]}
     ]
   },
   "menu": {
